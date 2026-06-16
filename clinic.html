@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="عيادة وجدان - خبرة متقدمة في الجلدية والتجميل والليزر في الكويت. احجز موعدك الآن.">
+<meta name="keywords" content="عيادة وجدان, جلدية, تجميل, ليزر, الكويت, بوتوكس, فيلر, علاج البشرة">
+<title>عيادة وجدان | الجلدية والتجميل والليزر - الكويت</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  --navy:        #0D1B2A;
+  --navy-mid:    #162336;
+  --navy-light:  #1E3249;
+  --gold:        #C9A96E;
+  --gold-light:  #DEC28E;
+  --gold-pale:   #F0E6D3;
+  --ivory:       #F8F6F1;
+  --platinum:    #E8E4DC;
+  --sage:        #8BA89A;
+  --white:       #FFFFFF;
+  --text-dark:   #0D1B2A;
+  --text-mid:    #3A4E60;
+  --text-light:  #6B7E8F;
+
+  --font-display: 'Cairo', sans-serif;
+  --font-body:    'Tajawal', sans-serif;
+
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   20px;
+  --radius-xl:   32px;
+
+  --shadow-sm:   0 2px 12px rgba(13,27,42,0.06);
+  --shadow-md:   0 8px 32px rgba(13,27,42,0.10);
+  --shadow-lg:   0 20px 60px rgba(13,27,42,0.15);
+  --shadow-gold: 0 4px 24px rgba(201,169,110,0.25);
+
+  --transition:  all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--ivory);
+  color: var(--text-dark);
+  direction: rtl;
+  text-align: right;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
+
+/* ============================================
+   UTILITY
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--gold); }
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-mid);
+  line-height: 1.85;
+  max-width: 600px;
+}
+
+.gold-line        { width: 48px; height: 2px; background: var(--gold); margin-bottom: 20px; }
+.gold-line.center { margin-left: auto; margin-right: auto; }
+
+/* ============================================
+   FADE-IN ANIMATIONS (CSS only, no JS)
+   Elements animate on page load with staggered delays.
+   Sections deeper in the page use longer delays so they
+   appear to animate as the user scrolls.
+   ============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.75s ease both;
+}
+.fade-up-d1 { animation-delay: 0.1s; }
+.fade-up-d2 { animation-delay: 0.2s; }
+.fade-up-d3 { animation-delay: 0.3s; }
+.fade-up-d4 { animation-delay: 0.4s; }
+.fade-up-d5 { animation-delay: 0.5s; }
+
+/* Sections appear when they reach viewport using animation-timeline if supported,
+   otherwise all elements are visible immediately (graceful degradation) */
+@supports (animation-timeline: scroll()) {
+  .fade-up {
+    animation: fadeUp 0.75s ease both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 25%;
+  }
+  .fade-up-d1, .fade-up-d2, .fade-up-d3, .fade-up-d4, .fade-up-d5 {
+    animation-delay: 0s;
+  }
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 14px 32px;
+  border-radius: 50px;
+  transition: var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(201,169,110,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  color: var(--white);
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+}
+.btn-whatsapp:hover {
+  background: #1ab955;
+  transform: translateY(-2px);
+}
+
+.btn-call {
+  background: var(--navy);
+  color: white;
+}
+.btn-call:hover {
+  background: var(--navy-light);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   NAVBAR  (always dark — no JS scroll class)
+   ============================================ */
+#navbar {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 1000;
+  background: rgba(13, 27, 42, 0.94);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px rgba(0,0,0,0.18);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.nav-logo { display: flex; flex-direction: row; align-items: center; gap: 12px; line-height: 1.1; }
+.nav-logo-icon { flex-shrink: 0; width: 44px; height: 44px; }
+.nav-logo-text { display: flex; flex-direction: column; }
+.nav-logo-ar  { font-family: var(--font-display); font-size: 1.3rem; font-weight: 900; color: var(--white); }
+.nav-logo-sub { font-family: var(--font-body); font-size: 0.68rem; color: var(--gold); letter-spacing: 0.08em; }
+
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; right: 0;
+  width: 0; height: 1.5px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+.nav-links a:hover           { color: var(--gold); }
+.nav-links a:hover::after    { width: 100%; }
+
+.nav-cta {
+  background: var(--gold) !important;
+  color: var(--navy) !important;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+.nav-cta::after { display: none !important; }
+
+/* ---- CSS-only mobile menu (checkbox hack) ---- */
+#menu-toggle { display: none; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  cursor: pointer;
+  z-index: 1002;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* hamburger → X when checked */
+#menu-toggle:checked ~ .nav-inner .nav-hamburger span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+#menu-toggle:checked ~ .nav-inner .nav-hamburger span:nth-child(2) {
+  opacity: 0;
+}
+#menu-toggle:checked ~ .nav-inner .nav-hamburger span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 40px 24px 60px;
+  background: var(--navy);
+}
+
+#menu-toggle:checked ~ .mobile-nav { display: flex; }
+
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.82);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ============================================
+   HERO
+   ============================================ */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.hero-mesh {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(139,168,154,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(201,169,110,0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 60% 80%, rgba(30,50,73,0.8)  0%, transparent 70%);
+  animation: meshShift 14s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  from { opacity: 0.8; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.04); }
+}
+
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23C9A96E'/%3E%3C/svg%3E");
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto;
+  padding: 140px 24px 100px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,169,110,0.12);
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 50px;
+  padding: 7px 16px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.8); }
+}
+.hero-badge span { font-family: var(--font-display); font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 20px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+.hero-title .highlight {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.9;
+  margin-bottom: 40px;
+  max-width: 520px;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.hero-buttons {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 52px;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+
+.hero-stats {
+  display: flex; gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fadeUp 0.7s 0.5s ease both;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem; font-weight: 900;
+  color: var(--gold); line-height: 1; margin-bottom: 4px;
+}
+.hero-stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeUp 0.8s 0.35s ease both;
+}
+.hero-visual-frame {
+  width: 100%; max-width: 440px; aspect-ratio: 4/5;
+  background: var(--navy-mid);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(201,169,110,0.15);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-visual-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--navy-light) 0%, rgba(139,168,154,0.15) 50%, var(--navy-mid) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-visual-icon { opacity: 0.12; }
+.hero-visual-icon svg { width: 160px; height: 160px; }
+
+.hero-float-card {
+  position: absolute;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-float-card.card-1 { bottom: 30px; right: -20px; }
+.hero-float-card.card-2 { top: 40px;    left:  -20px; }
+
+.float-icon {
+  width: 36px; height: 36px;
+  background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.float-text-top { font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: white; line-height: 1; }
+.float-text-bot { font-size: 0.72rem; color: rgba(255,255,255,0.55); }
+
+/* Scroll indicator */
+.hero-scroll {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
+}
+.scroll-mouse {
+  width: 22px; height: 34px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 11px;
+  display: flex; justify-content: center; padding-top: 5px;
+}
+.scroll-dot {
+  width: 3px; height: 7px;
+  background: var(--gold); border-radius: 2px;
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+/* ============================================
+   TRUST BAR
+   ============================================ */
+#trust-bar { background: var(--gold); padding: 16px 0; overflow: hidden; }
+.trust-bar-inner {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 0; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 24px;
+  border-left: 1px solid rgba(13,27,42,0.15);
+}
+.trust-item:last-child { border-left: none; }
+.trust-item-text { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+/* ============================================
+   ABOUT
+   ============================================ */
+#about { padding: 100px 0; background: var(--white); }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+.about-img-frame {
+  width: 100%; aspect-ratio: 3/4;
+  background: var(--navy); border-radius: var(--radius-xl);
+  overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--navy-light) 0%, var(--navy-mid) 60%, rgba(139,168,154,0.2) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.about-img-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(13,27,42,0.55) 100%); }
+.about-placeholder-icon { font-size: 80px; opacity: 0.1; }
+
+.about-badge-card {
+  position: absolute; bottom: -20px; left: -20px;
+  background: var(--gold); border-radius: var(--radius-md);
+  padding: 20px 24px; box-shadow: var(--shadow-gold);
+}
+.about-badge-num   { font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--navy); line-height: 1; }
+.about-badge-label { font-size: 0.8rem; color: rgba(13,27,42,0.7); font-weight: 500; margin-top: 2px; }
+
+.about-visual { position: relative; }
+
+.about-highlights { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+.about-highlight-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 18px 20px;
+  background: var(--ivory); border-radius: var(--radius-md);
+  border-right: 3px solid var(--gold);
+  transition: var(--transition);
+}
+.about-highlight-item:hover { background: var(--gold-pale); transform: translateX(-4px); }
+.ahi-icon {
+  width: 36px; height: 36px; background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0;
+}
+.ahi-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+.ahi-desc  { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+/* ============================================
+   SERVICES
+   ============================================ */
+#services { padding: 100px 0; background: var(--ivory); }
+
+.services-header { text-align: center; margin-bottom: 60px; }
+.services-header .section-desc { margin: 0 auto; }
+
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.service-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  border: 1px solid var(--platinum);
+  transition: var(--transition);
+  position: relative; overflow: hidden; cursor: pointer;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; right: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0); transform-origin: right;
+  transition: var(--transition);
+}
+.service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 56px; height: 56px;
+  background: var(--gold-pale); border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 20px; transition: var(--transition);
+}
+.service-card:hover .service-icon { background: var(--gold); }
+
+.service-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.service-desc  { font-size: 0.88rem; color: var(--text-light); line-height: 1.75; margin-bottom: 20px; }
+.service-link  { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; color: var(--gold); transition: var(--transition); }
+.service-link:hover { gap: 10px; }
+
+/* ============================================
+   DOCTORS
+   ============================================ */
+#doctors { padding: 100px 0; background: var(--navy); }
+#doctors .section-title { color: var(--white); }
+#doctors .section-desc  { color: rgba(255,255,255,0.6); }
+
+.doctors-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 40px; margin-bottom: 60px;
+}
+.doctors-header-right { padding-top: 40px; }
+
+.doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+.doctor-card {
+  background: var(--navy-mid);
+  border-radius: var(--radius-lg); overflow: hidden;
+  border: 1px solid rgba(201,169,110,0.12);
+  transition: var(--transition);
+}
+.doctor-card:hover {
+  border-color: rgba(201,169,110,0.35);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.doctor-img {
+  width: 100%; aspect-ratio: 3/3.5;
+  background: var(--navy-light); position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.doctor-img-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--navy-light) 0%, rgba(139,168,154,0.1) 50%, var(--navy-mid) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.doctor-avatar {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(201,169,110,0.15);
+  border: 2px solid rgba(201,169,110,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; opacity: 0.4;
+}
+.doctor-badge {
+  position: absolute; bottom: 16px; right: 16px;
+  background: var(--gold); color: var(--navy);
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  padding: 5px 12px; border-radius: 50px;
+}
+.doctor-info   { padding: 24px; }
+.doctor-name   { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.doctor-title  { font-size: 0.82rem; color: var(--gold); font-weight: 500; margin-bottom: 12px; }
+.doctor-spec   { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.5; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.07); }
+
+/* ============================================
+   WHY US
+   ============================================ */
+#why-us { padding: 100px 0; background: var(--white); }
+
+.why-us-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+
+.why-us-main-card {
+  width: 100%; max-width: 380px;
+  background: var(--navy); border-radius: var(--radius-xl);
+  padding: 50px 40px; position: relative; overflow: hidden;
+}
+.why-us-main-card::before {
+  content: '';
+  position: absolute; top: -40px; left: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+}
+.wmc-icon { width: 64px; height: 64px; background: var(--gold); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 24px; }
+.wmc-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; color: white; margin-bottom: 12px; line-height: 1.3; }
+.wmc-desc  { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+
+.why-us-mini-cards {
+  position: absolute; left: -28px; top: 50%; transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.why-mini-card {
+  background: var(--white); border-radius: var(--radius-md);
+  padding: 12px 16px; box-shadow: var(--shadow-md);
+  display: flex; align-items: center; gap: 10px; width: 200px;
+}
+.wmc-mini-icon {
+  font-size: 1.1rem; width: 32px; height: 32px;
+  background: var(--gold-pale); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.wmc-mini-text { font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; color: var(--navy); }
+
+.why-us-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+
+.why-us-points { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+.why-point { display: flex; gap: 16px; align-items: flex-start; }
+.wp-num  { font-family: var(--font-display); font-size: 0.8rem; font-weight: 900; color: var(--gold); min-width: 28px; padding-top: 3px; }
+.wp-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.wp-desc  { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+/* ============================================
+   TESTIMONIALS  (CSS-only horizontal scroll)
+   ============================================ */
+#testimonials { padding: 100px 0; background: var(--ivory); overflow: hidden; }
+.testimonials-header { text-align: center; margin-bottom: 60px; }
+.testimonials-header .section-desc { margin: 0 auto; }
+
+.testimonials-scroll {
+  display: flex; gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 24px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--platinum);
+}
+.testimonials-scroll::-webkit-scrollbar        { height: 4px; }
+.testimonials-scroll::-webkit-scrollbar-track  { background: var(--platinum); border-radius: 2px; }
+.testimonials-scroll::-webkit-scrollbar-thumb  { background: var(--gold); border-radius: 2px; }
+
+.testimonial-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  padding: 36px 32px; border: 1px solid var(--platinum);
+  flex-shrink: 0; width: 360px; scroll-snap-align: start;
+  box-shadow: var(--shadow-sm); transition: var(--transition);
+}
+.testimonial-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.testimonial-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+.star { color: var(--gold); font-size: 0.9rem; }
+.testimonial-text   { font-size: 0.95rem; color: var(--text-mid); line-height: 1.85; margin-bottom: 24px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--gold-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.author-name { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+.author-tag  { font-size: 0.75rem; color: var(--text-light); }
+
+/* ============================================
+   INSTAGRAM
+   ============================================ */
+#instagram { padding: 100px 0; background: var(--navy); }
+#instagram .section-title { color: var(--white); }
+#instagram .section-desc  { color: rgba(255,255,255,0.55); }
+.instagram-header { text-align: center; margin-bottom: 48px; }
+
+.instagram-handle {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(201,169,110,0.1); border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 50px; padding: 8px 20px; margin-bottom: 20px;
+  transition: var(--transition);
+}
+.instagram-handle:hover { background: rgba(201,169,110,0.2); }
+.ig-at { font-family: var(--font-display); font-size: 0.85rem; font-weight: 700; color: var(--gold); }
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.ig-post {
+  aspect-ratio: 1; border-radius: var(--radius-md);
+  overflow: hidden; position: relative; cursor: pointer;
+  background: var(--navy-light);
+}
+.ig-post.large { grid-column: span 2; grid-row: span 2; }
+
+.ig-post-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, var(--navy-light) 0%, rgba(139,168,154,0.15) 50%, var(--navy-mid) 100%);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.ig-post:hover .ig-post-inner { transform: scale(1.05); }
+
+.ig-post-overlay {
+  position: absolute; inset: 0;
+  background: rgba(13,27,42,0.7);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: var(--transition);
+}
+.ig-post:hover .ig-post-overlay { opacity: 1; }
+.ig-post-overlay-icon { font-size: 1.4rem; color: white; }
+.ig-placeholder-text  { font-size: 0.7rem; color: rgba(255,255,255,0.2); text-align: center; padding: 8px; line-height: 1.4; }
+
+.instagram-follow-btn { display: flex; justify-content: center; margin-top: 36px; }
+
+/* ============================================
+   APPOINTMENT
+   ============================================ */
+#appointment { padding: 100px 0; background: var(--white); }
+.appointment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+.appointment-contact-methods { display: flex; flex-direction: column; gap: 14px; margin-top: 36px; }
+.acm-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px; background: var(--ivory); border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.acm-item:hover { background: var(--gold-pale); }
+.acm-icon {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.acm-icon.green { background: rgba(37,211,102,0.12); }
+.acm-icon.navy  { background: rgba(13,27,42,0.08); }
+.acm-icon.gold  { background: rgba(201,169,110,0.12); }
+.acm-icon.sage  { background: rgba(139,168,154,0.12); }
+.acm-label { font-size: 0.75rem; color: var(--text-light); margin-bottom: 1px; }
+.acm-value { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--navy); direction: ltr; }
+.acm-value-ar { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+
+.apt-cta-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+
+.appointment-form-box {
+  background: var(--ivory); border-radius: var(--radius-xl);
+  padding: 44px; border: 1px solid var(--platinum);
+}
+.form-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 28px; }
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; color: var(--navy); margin-bottom: 7px; }
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%; padding: 13px 16px;
+  background: var(--white); border: 1.5px solid var(--platinum);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body); font-size: 0.9rem; color: var(--text-dark);
+  direction: rtl; transition: var(--transition); outline: none; appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+}
+.form-textarea { height: 100px; resize: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.form-submit {
+  width: 100%; padding: 16px;
+  background: var(--navy); color: white;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition); border: none; margin-top: 8px;
+}
+.form-submit:hover {
+  background: var(--gold); color: var(--navy);
+  transform: translateY(-2px); box-shadow: var(--shadow-gold);
+}
+.form-note { font-size: 0.75rem; color: var(--text-light); text-align: center; margin-top: 12px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+#footer { background: var(--navy); padding: 80px 0 0; }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px; padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.footer-logo-ar  { font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; color: var(--white); margin-bottom: 4px; }
+.footer-logo-sub { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 16px; }
+.footer-desc     { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.8; margin-bottom: 24px; max-width: 280px; }
+
+.footer-socials { display: flex; gap: 10px; }
+.footer-social {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; color: rgba(255,255,255,0.55);
+  transition: var(--transition);
+}
+.footer-social:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,169,110,0.08); }
+
+.footer-col-title {
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--white);
+  margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.84rem; color: rgba(255,255,255,0.45); transition: var(--transition); }
+.footer-links a:hover { color: var(--gold); }
+
+.footer-contact-items { display: flex; flex-direction: column; gap: 14px; }
+.fci { display: flex; align-items: flex-start; gap: 10px; }
+.fci-icon { color: var(--gold); font-size: 0.9rem; margin-top: 2px; flex-shrink: 0; }
+.fci-text { font-size: 0.83rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+.footer-bottom {
+  padding: 22px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.footer-copy          { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+.footer-bottom-links  { display: flex; gap: 20px; }
+.footer-bottom-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); transition: var(--transition); }
+.footer-bottom-links a:hover { color: var(--gold); }
+
+/* ============================================
+   FLOATING WHATSAPP
+   ============================================ */
+.floating-wa {
+  position: fixed; bottom: 28px; left: 28px;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+  z-index: 998; transition: var(--transition);
+  animation: floatBounce 3s ease-in-out infinite;
+}
+.floating-wa:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+@keyframes floatBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .services-grid       { grid-template-columns: repeat(2, 1fr); }
+  .doctors-grid        { grid-template-columns: repeat(2, 1fr); }
+  .instagram-grid      { grid-template-columns: repeat(4, 1fr); }
+  .footer-grid         { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .ig-post.large       { grid-column: span 2; }
+  .why-us-mini-cards   { display: none; }
+}
+
+@media (max-width: 768px) {
+  /* show hamburger, hide desktop links */
+  .nav-links       { display: none; }
+  .nav-hamburger   { display: flex; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 120px 24px 80px;
+  }
+  .hero-visual     { display: none; }
+  .hero-buttons    { justify-content: center; }
+  .hero-stats      { justify-content: center; }
+  .hero-subtitle   { margin: 0 auto 40px; }
+
+  .about-grid      { grid-template-columns: 1fr; }
+  .about-visual    { display: none; }
+
+  .why-us-grid     { grid-template-columns: 1fr; }
+  .why-us-visual   { display: none; }
+
+  .appointment-grid { grid-template-columns: 1fr; }
+
+  .services-grid   { grid-template-columns: 1fr; }
+  .doctors-grid    { grid-template-columns: 1fr; }
+  .doctors-header  { flex-direction: column; }
+  .doctors-header-right { padding-top: 0; }
+
+  .instagram-grid  { grid-template-columns: repeat(3, 1fr); }
+  .ig-post.large   { grid-column: span 1; grid-row: span 1; }
+
+  .footer-grid     { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom   { flex-direction: column; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+
+  .trust-bar-inner { overflow-x: auto; justify-content: flex-start; flex-wrap: nowrap; }
+
+  .appointment-form-box { padding: 28px 20px; }
+  .form-row        { grid-template-columns: 1fr; }
+
+  .testimonial-card { width: 290px; }
+}
+
+@media (max-width: 480px) {
+  .hero-stats      { flex-direction: column; gap: 20px; align-items: center; }
+  .instagram-grid  { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<input type="checkbox" id="menu-toggle">
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="data:image/jpeg;base64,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AAAAAAAAAAAABAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAggAAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAADiAAAAAAAAAAAAAAAAAAAAAAAAAABCAAAAAAAAAAAAgCCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBAABBjBCDAAAAAAAAAAAAAAAAAAD/8QAAv/aAAwDAQACAAMAAAAQ88888888888888880408cc8scMI40888888888888888888888888888880s88888888888888Mc0888888888888888888888888w8c88888888888888888M00888888888888888888888Uc8888888888888888888888w8888888888888888888c888888888888888888888888ss0888888888888888kc888888888888888888888888888888888888888888kc88888888888888888888888888888I8888888888884c8888888888888888888888888888888s8888888888488888888888888888888888888888888884088888888c88888888888888888888888888888888888U8888888E8888888888888888888888888888888888888c888888c8888888888888888888888888888888888888I88888k88888888888888888888888888888888888888s88888c8888888888+8888888888888888888888888888o888k88888888888181888888888849188888848888888888c8888888888848qZi7888888/Ps+6y85hfP8L18888Q8s888881888818a8888tB88888Qc888r6r98886p8888o8o88889b8888O3U88888Cd8885L88885Mc88888N888848s8888td8vy8ueJ88888Re8888c8888uI888888s88888888888vV89d880t88888z2888888888RMI08887g88888cc88888Ra886A9Z4384tyz1748661pK88u0496gO888880c8888888NsO9898sMM888888888yu88884wizt888888Uc88888888888888888888888888fO8888mNt88888888c088888y8841889z+x50296U+188887388J8889888888cU888889887388vD8+NPds1Nuv+W885H883c88P8APPPPPHHPPPPPGXPBnvvBK+PMfvLPfPPPJvf55vfDqtPE/PPPPPPFPPPPPPj7e7BfU+3v7YfJHfPPPK8K/O8/NfrPv/PPPPPFKPPPPPPEwffHt/P3PPPPPvfPPPJrxjjltNfPNi/PPPPPPLNPPPPPKHvPCtvP8euP9/vfPPKZ4N/PGXP/ADx1nzzzzwjzxjzzzzzx7zyx/wAt++MN9et++Ns8f888tPd888N88888088I8888888888888888ocf888888888888888888888o888sc888888888888888888888888888888888888888U8888o888888888888888888888888888888888888884c8888sc8888888888888888888888888888888888888c88888880888888888888888888888888888888888888c8888888888888888888888888888888888888888888c88888888sQ8888888888888888888888888888888888888888888884888888888888888888888888888888808888888888888888888888888888888888888888888k888888888888888Q888888888888888888888888888s88888888888888888o888888888888888888888888oM888888888888888888880888888888888888888888E88888888888888888888888sU88888888888888884Uc88888888888888888888888888c4c488888888ww4888888888888888888888888888888888s8ccIQccss888888888888888888//EADgRAAIBAQQFCQcEAwEAAAAAAAECAwAEERIxEBMgIUEjMDJRUmFxcpEiM0BTYoGhJEJDghRQkDT/2gAIAQIBAT8A/wCK2qkwY8Ps9f8ArcX6G76rtBBHO7/jr/0pH16DIrKA65ZGrou03pWGPtH0rUsQSpDDu2442kYKop9VFuUYm4k5VrZOv0rWP2jQkB6aA/g08PsY0N6/kaACSAM6MKxgGRt/ZFGRf2xgfmtYepfShIh6UY+1anGpaM4uscfg9+gf+dvONlXZGBU06JPFrEHtjpDaHI2TEOk+zZXwyYT0W3Gp49XKy8OFQKIoWmYb+FMxZixO87EUhjcMKtcSjDIvRbnM6tIEcMUY4i87NkbDMAcjU8eCZxQ9w/nG1YXulK8CKmTBK69+zapFZIgh3AbKdNPMKt45RO9atnswRL4bQGOw+HOR9NfGrf7xPLos8ayShWNwq2QolxW4E8NEHvo/MKtvv/tQH6ZvONqxC+0DuFWk3zv481EuKVB9VW1gZgOoCrdviiO0m6wtzgNxBq2jEkUgyI0A3EEUzs5vY3nRZUxTp3b6tT4p37t1AXWJj1vtWVRFE8zfamJZiTxPNWZBGDM+QyFSOXdmPE0OXshH7l2QLyBVq5Kzxxc7DKjRmGQ7jkakieM3H7HSASQAKBWzId4MjfijTC6wj1/OgRsRfu9RWqfu9RWrbrHqKiigBBeVfCpjrbhrkCjIVqV+clalPnJWqT5y1q4/nLWrj+ctYI/mj0NatPmj0NYU+Z+Kwx8ZPxSvCmSEnvqSV5Dex+2iKVomxL9xTpHKS0ZAY5qaKOMxW+ljkbJTUKpG43hn7shVql1kvcOeWVwLr7x1GsanOMVjT5Y9TWucdG5fD4GyWdZSS2Q4VaIhFIVB2RvNwoJOODCrp++irHpyXfe+jIqKVjGebf6OOR42vU3UzFiSTedlZSqYV3HifgnieO7EM9hkZbrxmLxpVS7BRmaaNlfAc6aF1NzXA+IrVN1j1FCBzkR6iv8AEm7P5ogqSDmKjieS/CMqFwIvpoeMZxA1q37B9KKsM1OykbSG5RTKUJBGkoyhSRuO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" alt="شعار عيادة وجدان" class="nav-logo-icon">
+      <div class="nav-logo-text">
+        <span class="nav-logo-ar">عيادة وجدان</span>
+        <span class="nav-logo-sub">الجلدية · التجميل · الليزر</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about">عن العيادة</a>
+      <a href="#services">الخدمات</a>
+      <a href="#doctors">الأطباء</a>
+      <a href="#testimonials">آراء المرضى</a>
+      <a href="#appointment" class="nav-cta">احجز موعد</a>
+    </div>
+
+    <label for="menu-toggle" class="nav-hamburger" aria-label="قائمة التنقل">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+  </div>
+
+  <div class="mobile-nav">
+    <a href="#about">عن العيادة</a>
+    <a href="#services">الخدمات</a>
+    <a href="#doctors">الأطباء</a>
+    <a href="#testimonials">آراء المرضى</a>
+    <a href="#instagram">إنستغرام</a>
+    <a href="#appointment" style="color: var(--gold);">احجز موعدك ←</a>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="hero-pattern"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        <span>عيادة وجدان · الكويت</span>
+      </div>
+
+      <h1 class="hero-title">
+        خبرة طبية متقدمة<br>
+        لعناية <span class="highlight">متكاملة</span> ببشرتك
+      </h1>
+
+      <p class="hero-subtitle">
+        في عيادة وجدان نقدم أحدث تقنيات الجلدية والتجميل والليزر ضمن بيئة طبية متطورة تركز على النتائج الطبيعية وراحة المريض.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#appointment" class="btn btn-primary">📅 احجز موعدك</a>
+        <a href="https://wa.me/96500000000" class="btn btn-outline">💬 تواصل عبر واتساب</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+٥٠٠٠</div>
+          <div class="hero-stat-label">حالة معالجة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">+١٥</div>
+          <div class="hero-stat-label">خدمة متخصصة</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">٩٨٪</div>
+          <div class="hero-stat-label">رضا المرضى</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-visual-frame">
+        <div class="hero-visual-inner">
+          <div class="hero-visual-icon">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="80" cy="80" r="60" stroke="white" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <circle cx="80" cy="80" r="40" stroke="white" stroke-width="1"/>
+              <path d="M80 40 C80 40 100 60 100 80 C100 100 80 120 80 120 C80 120 60 100 60 80 C60 60 80 40 80 40Z" stroke="white" stroke-width="1.5" fill="none"/>
+              <circle cx="80" cy="80" r="6" fill="white" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float-card card-1">
+        <div class="float-icon">⭐</div>
+        <div>
+          <div class="float-text-top">٤.٩</div>
+          <div class="float-text-bot">تقييم المرضى</div>
+        </div>
+      </div>
+      <div class="hero-float-card card-2">
+        <div class="float-icon">🏆</div>
+        <div>
+          <div class="float-text-top">معتمدة</div>
+          <div class="float-text-bot">بمعايير دولية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ==================== TRUST BAR ==================== -->
+<div id="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span>🔬</span><span class="trust-item-text">أحدث أجهزة الليزر</span></div>
+    <div class="trust-item"><span>👩‍⚕️</span><span class="trust-item-text">أطباء متخصصون معتمدون</span></div>
+    <div class="trust-item"><span>✅</span><span class="trust-item-text">نتائج طبيعية مضمونة</span></div>
+    <div class="trust-item"><span>📍</span><span class="trust-item-text">الكويت · متاح الحجز الآن</span></div>
+    <div class="trust-item"><span>💊</span><span class="trust-item-text">رعاية شاملة ومتابعة مستمرة</span></div>
+  </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-img-frame">
+          <div class="about-img-inner">
+            <div class="about-placeholder-icon">🏥</div>
+            <div class="about-img-overlay"></div>
+          </div>
+        </div>
+        <div class="about-badge-card">
+          <div class="about-badge-num">+١٠</div>
+          <div class="about-badge-label">سنوات من الخبرة</div>
+        </div>
+      </div>
+
+      <div class="fade-up fade-up-d1">
+        <span class="section-label">عن عيادة وجدان</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">مرجعك الطبي الموثوق في <span>عالم الجلدية</span></h2>
+        <p class="section-desc">عيادة وجدان وجهة متخصصة في الجلدية والتجميل والليزر بالكويت. نجمع بين الخبرة الطبية العميقة وأحدث التقنيات العالمية لنقدم نتائج حقيقية ومستدامة.</p>
+
+        <div class="about-highlights">
+          <div class="about-highlight-item">
+            <div class="ahi-icon">🎯</div>
+            <div>
+              <div class="ahi-title">خبرة طبية متخصصة</div>
+              <div class="ahi-desc">فريق من أطباء الجلدية والتجميل الحاصلين على أعلى المؤهلات الدولية</div>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="ahi-icon">⚙️</div>
+            <div>
+              <div class="ahi-title">أحدث الأجهزة الطبية</div>
+              <div class="ahi-desc">تقنيات ليزر ومعدات طبية من أبرز الشركات العالمية المعتمدة</div>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="ahi-icon">✨</div>
+            <div>
+              <div class="ahi-title">نتائج طبيعية وآمنة</div>
+              <div class="ahi-desc">نحرص على نتائج تبدو طبيعية وتحافظ على جماليات الملامح الأصيلة</div>
+            </div>
+          </div>
+          <div class="about-highlight-item">
+            <div class="ahi-icon">🌐</div>
+            <div>
+              <div class="ahi-title">معايير عالمية</div>
+              <div class="ahi-desc">بروتوكولات علاجية متوافقة مع أفضل المعايير الطبية الدولية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header fade-up">
+      <span class="section-label">خدماتنا</span>
+      <div class="gold-line center"></div>
+      <h2 class="section-title">حلول متكاملة <span>لصحة بشرتك</span></h2>
+      <p class="section-desc">نقدم طيفًا واسعًا من الخدمات الجلدية والتجميلية بأيدٍ طبية متخصصة وتقنيات حديثة</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🩺</div>
+        <h3 class="service-title">الجلدية العلاجية</h3>
+        <p class="service-desc">تشخيص وعلاج شامل لأمراض الجلد الشائعة والمزمنة بأساليب طبية متقدمة وآمنة.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-icon">⚡</div>
+        <h3 class="service-title">علاجات الليزر</h3>
+        <p class="service-desc">أحدث أجهزة الليزر لإزالة الشعر، علاج الأوعية الدموية، تجديد البشرة، وشد الجلد.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-icon">💉</div>
+        <h3 class="service-title">البوتوكس والفيلر</h3>
+        <p class="service-desc">حقن احترافية لتحقيق نتائج طبيعية وشبابية مع الحفاظ على جماليات الملامح الأصيلة.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-icon">🌸</div>
+        <h3 class="service-title">تجديد البشرة</h3>
+        <p class="service-desc">بروتوكولات تجديد متكاملة تشمل التقشير الكيميائي، الميزوثيرابي، والعلاجات البيولوجية.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d2">
+        <div class="service-icon">🔆</div>
+        <h3 class="service-title">علاج التصبغات</h3>
+        <p class="service-desc">حلول مستهدفة لعلاج البقع الداكنة والكلف وتوحيد لون البشرة بنتائج مرئية وسريعة.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d3">
+        <div class="service-icon">💇</div>
+        <h3 class="service-title">علاج الشعر</h3>
+        <p class="service-desc">تشخيص وعلاج تساقط الشعر، حقن البلازما، الميزوثيرابي للشعر، وعلاجات النمو المتقدمة.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">✦</div>
+        <h3 class="service-title">علاج آثار الحبوب</h3>
+        <p class="service-desc">تقنيات متطورة لعلاج ندبات حب الشباب وإعادة نضارة البشرة وإخفاء الآثار بشكل دائم.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d1">
+        <div class="service-icon">🧴</div>
+        <h3 class="service-title">مكافحة الشيخوخة</h3>
+        <p class="service-desc">برامج شاملة لتجديد الجلد، تقليل التجاعيد، وشد البشرة بأساليب غير جراحية متطورة.</p>
+        <span class="service-link">اكتشف المزيد ←</span>
+      </div>
+      <div class="service-card fade-up fade-up-d2" style="background: var(--navy); border-color: transparent;">
+        <div class="service-icon" style="background: rgba(201,169,110,0.15);">💬</div>
+        <h3 class="service-title" style="color: white;">استشارة طبية</h3>
+        <p class="service-desc" style="color: rgba(255,255,255,0.55);">احجز استشارتك الأولى مع متخصصينا لتحديد الخطة العلاجية الأمثل لاحتياجاتك.</p>
+        <a href="#appointment" class="btn btn-primary" style="font-size: 0.82rem; padding: 10px 20px; margin-top: 8px;">احجز الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DOCTORS ==================== -->
+<section id="doctors">
+  <div class="container">
+    <div class="doctors-header">
+      <div class="fade-up">
+        <span class="section-label">فريقنا الطبي</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">أطباء <span>متخصصون</span><br>في خدمتك</h2>
+      </div>
+      <div class="doctors-header-right fade-up fade-up-d1">
+        <p class="section-desc">فريقنا الطبي جمع بين سنوات من الخبرة الميدانية والتدريب المتخصص في مراكز طبية عالمية.</p>
+        <a href="#appointment" class="btn btn-primary" style="margin-top: 20px; display: inline-flex;">احجز مع طبيبك</a>
+      </div>
+    </div>
+
+    <div class="doctors-grid">
+      <div class="doctor-card fade-up">
+        <div class="doctor-img">
+          <div class="doctor-img-inner"><div class="doctor-avatar">👩‍⚕️</div></div>
+          <span class="doctor-badge">استشاري أول</span>
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">د. وجدان العازمي</h3>
+          <div class="doctor-title">استشاري الجلدية والتجميل</div>
+          <div class="doctor-spec">متخصصة في علاجات البشرة المتقدمة والتجميل غير الجراحي · حاصلة على زمالة الجلدية الدولية</div>
+        </div>
+      </div>
+      <div class="doctor-card fade-up fade-up-d1">
+        <div class="doctor-img">
+          <div class="doctor-img-inner"><div class="doctor-avatar">👨‍⚕️</div></div>
+          <span class="doctor-badge">استشاري</span>
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">د. فيصل المطيري</h3>
+          <div class="doctor-title">أخصائي الليزر الطبي</div>
+          <div class="doctor-spec">متخصص في علاجات الليزر وتقنيات تجديد البشرة · خبرة تتجاوز ١٢ عامًا</div>
+        </div>
+      </div>
+      <div class="doctor-card fade-up fade-up-d2">
+        <div class="doctor-img">
+          <div class="doctor-img-inner"><div class="doctor-avatar">👩‍⚕️</div></div>
+          <span class="doctor-badge">طبيب متخصص</span>
+        </div>
+        <div class="doctor-info">
+          <h3 class="doctor-name">د. نوف الرشيدي</h3>
+          <div class="doctor-title">أخصائية الجلدية التجميلية</div>
+          <div class="doctor-spec">متخصصة في البوتوكس والفيلر وعلاج التصبغات · حاصلة على شهادات دولية معتمدة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section id="why-us">
+  <div class="container">
+    <div class="why-us-grid">
+      <div class="why-us-visual fade-up">
+        <div class="why-us-main-card">
+          <div class="wmc-icon">🏆</div>
+          <div class="wmc-title">لماذا عيادة وجدان؟</div>
+          <div class="wmc-desc">نجمع بين الجودة الطبية والتجربة الإنسانية الراقية لنكون شريكك الموثوق في رحلة العناية ببشرتك.</div>
+        </div>
+        <div class="why-us-mini-cards">
+          <div class="why-mini-card"><div class="wmc-mini-icon">⭐</div><div class="wmc-mini-text">٤.٩ / ٥ تقييم متوسط</div></div>
+          <div class="why-mini-card"><div class="wmc-mini-icon">✅</div><div class="wmc-mini-text">+٥٠٠٠ حالة ناجحة</div></div>
+          <div class="why-mini-card"><div class="wmc-mini-icon">🔬</div><div class="wmc-mini-text">أجهزة معتمدة عالميًا</div></div>
+        </div>
+      </div>
+
+      <div class="fade-up fade-up-d1">
+        <span class="section-label">مميزاتنا</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">تجربة طبية <span>على مستوى عالمي</span></h2>
+        <p class="section-desc">نلتزم بأعلى معايير الجودة الطبية مع توفير بيئة مريحة وعلاقة شخصية مع كل مريض.</p>
+
+        <div class="why-us-points">
+          <div class="why-point">
+            <div class="wp-num">٠١</div>
+            <div><div class="wp-title">أحدث التقنيات الطبية</div><div class="wp-desc">نستثمر باستمرار في أحدث الأجهزة والتقنيات لنضمن أفضل النتائج لمرضانا</div></div>
+          </div>
+          <div class="why-point">
+            <div class="wp-num">٠٢</div>
+            <div><div class="wp-title">أطباء معتمدون دوليًا</div><div class="wp-desc">فريقنا حاصل على أعلى الشهادات والتدريبات من مؤسسات طبية عالمية مرموقة</div></div>
+          </div>
+          <div class="why-point">
+            <div class="wp-num">٠٣</div>
+            <div><div class="wp-title">بيئة طبية متطورة وآمنة</div><div class="wp-desc">منشأة مجهزة بأعلى المواصفات الصحية ومعايير التعقيم والسلامة</div></div>
+          </div>
+          <div class="why-point">
+            <div class="wp-num">٠٤</div>
+            <div><div class="wp-title">متابعة شخصية مستمرة</div><div class="wp-desc">نتابع نتائج العلاج مع كل مريض ونضمن رضاه الكامل حتى تحقيق الهدف</div></div>
+          </div>
+          <div class="why-point">
+            <div class="wp-num">٠٥</div>
+            <div><div class="wp-title">رضا المرضى أولويتنا</div><div class="wp-desc">٩٨٪ نسبة رضا مرضانا دليل على التزامنا بالتميز في كل جانب من جوانب الرعاية</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header fade-up">
+      <span class="section-label">آراء مرضانا</span>
+      <div class="gold-line center"></div>
+      <h2 class="section-title">ماذا يقول <span>مرضانا</span> عنا</h2>
+      <p class="section-desc">تجارب حقيقية من مرضى وثقوا في عيادة وجدان ونالوا النتائج التي يحلمون بها</p>
+    </div>
+  </div>
+
+  <div class="testimonials-scroll">
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"تجربتي في عيادة وجدان كانت استثنائية من كل النواحي. الأطباء محترفون جدًا ويشرحون كل خطوة بوضوح. النتائج تجاوزت توقعاتي!"</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">سارة الكندري</div><div class="author-tag">علاج التصبغات</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"جربت الليزر في عيادات كثيرة قبل عيادة وجدان، لكن هنا النتائج كانت أفضل بكثير والتعامل راقٍ جدًا. أنصح الجميع بها."</p>
+      <div class="testimonial-author"><div class="author-avatar">👨</div><div><div class="author-name">محمد العجمي</div><div class="author-tag">علاجات الليزر</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"البوتوكس والفيلر عند الدكتورة نوف كان رائعًا. النتائج طبيعية جدًا ولا أحد يلاحظ أني عملت شيئًا، فقط يقولون تبدين أجمل!"</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">لولوة الرشيد</div><div class="author-tag">البوتوكس والفيلر</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"كنت أعاني من تساقط الشعر لسنوات، بعد بروتوكول العلاج في عيادة وجدان لاحظت فرقًا كبيرًا خلال شهرين. شكرًا على الاحترافية."</p>
+      <div class="testimonial-author"><div class="author-avatar">👨</div><div><div class="author-name">فهد الحربي</div><div class="author-tag">علاج الشعر</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"من أفضل العيادات في الكويت. البيئة نظيفة ومريحة، والطاقم الطبي لطيف ومتفهم. أنا الآن مريضة دائمة لعيادة وجدان."</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">منى الصباح</div><div class="author-tag">تجديد البشرة</div></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <p class="testimonial-text">"علاج آثار حب الشباب كان حلمًا بعيدًا قبل عيادة وجدان. الآن بشرتي نظيفة وناعمة بشكل لم أتخيله. النتائج فاقت كل توقعاتي."</p>
+      <div class="testimonial-author"><div class="author-avatar">👩</div><div><div class="author-name">دانة المطيري</div><div class="author-tag">علاج آثار الحبوب</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSTAGRAM ==================== -->
+<section id="instagram">
+  <div class="container">
+    <div class="instagram-header fade-up">
+      <a href="https://instagram.com/wijdanclinic" class="instagram-handle" target="_blank" rel="noopener">
+        <span>📷</span><span class="ig-at">@wijdanclinic</span>
+      </a>
+      <span class="section-label">إنستغرام</span>
+      <div class="gold-line center"></div>
+      <h2 class="section-title">تابعوا <span>عيادة وجدان</span> على إنستغرام</h2>
+      <p class="section-desc">نتائج حقيقية، نصائح يومية، وعروض حصرية — تابعونا لتبقوا على اطلاع دائم</p>
+    </div>
+
+    <div class="instagram-grid fade-up">
+      <div class="ig-post large"><div class="ig-post-inner"><div class="ig-placeholder-text">نتائج علاج<br>التصبغات</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">ليزر</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">تجديد البشرة</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">العيادة</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">نصائح يومية</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">فيلر طبيعي</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">علاج الشعر</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+      <div class="ig-post"><div class="ig-post-inner"><div class="ig-placeholder-text">نتائج البوتوكس</div></div><div class="ig-post-overlay"><span class="ig-post-overlay-icon">📷</span></div></div>
+    </div>
+
+    <div class="instagram-follow-btn fade-up">
+      <a href="https://instagram.com/wijdanclinic" target="_blank" rel="noopener" class="btn btn-primary">📷 تابعوننا على إنستغرام</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== APPOINTMENT ==================== -->
+<section id="appointment">
+  <div class="container">
+    <div class="appointment-grid">
+      <div class="fade-up">
+        <span class="section-label">احجز موعدك</span>
+        <div class="gold-line"></div>
+        <h2 class="section-title">ابدأ رحلتك نحو بشرة<br><span>أكثر صحة وجمالاً</span></h2>
+        <p class="section-desc">فريقنا الطبي مستعد لاستقبالك وتقديم الاستشارة المناسبة. اختر الوسيلة الأنسب لك للتواصل معنا.</p>
+
+        <div class="appointment-contact-methods">
+          <div class="acm-item">
+            <div class="acm-icon green">💬</div>
+            <div><div class="acm-label">تواصل سريع عبر</div><div class="acm-value">+965 0000 0000</div></div>
+          </div>
+          <div class="acm-item">
+            <div class="acm-icon navy">📞</div>
+            <div><div class="acm-label">اتصل بنا</div><div class="acm-value">+965 0000 0000</div></div>
+          </div>
+          <div class="acm-item">
+            <div class="acm-icon gold">📍</div>
+            <div><div class="acm-label">موقعنا</div><div class="acm-value-ar">الكويت · يُرسل عند التأكيد</div></div>
+          </div>
+          <div class="acm-item">
+            <div class="acm-icon sage">🕐</div>
+            <div><div class="acm-label">أوقات العمل</div><div class="acm-value-ar">السبت – الخميس · ١٠ص – ٩م</div></div>
+          </div>
+        </div>
+
+        <div class="apt-cta-row">
+          <a href="https://wa.me/96500000000" class="btn btn-whatsapp">💬 واتساب</a>
+          <a href="tel:+96500000000" class="btn btn-call">📞 اتصل بنا</a>
+        </div>
+      </div>
+
+      <div class="appointment-form-box fade-up fade-up-d1">
+        <div class="form-title">📋 أرسل طلب حجز</div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-name">الاسم الكامل *</label>
+          <input type="text" id="f-name" class="form-input" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="f-phone">رقم الجوال *</label>
+            <input type="tel" id="f-phone" class="form-input" placeholder="+965 XXXX XXXX" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-age">العمر</label>
+            <input type="number" id="f-age" class="form-input" placeholder="عمرك" min="1" max="120">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-service">الخدمة المطلوبة *</label>
+          <select id="f-service" class="form-select" required>
+            <option value="" disabled selected>اختر الخدمة</option>
+            <option>الجلدية العلاجية</option>
+            <option>علاجات الليزر</option>
+            <option>البوتوكس والفيلر</option>
+            <option>تجديد البشرة</option>
+            <option>علاج التصبغات</option>
+            <option>علاج الشعر</option>
+            <option>علاج آثار الحبوب</option>
+            <option>مكافحة الشيخوخة</option>
+            <option>استشارة عامة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-time">الوقت المفضل للموعد</label>
+          <select id="f-time" class="form-select">
+            <option value="" disabled selected>اختر الوقت المفضل</option>
+            <option>الصباح (١٠ص – ١ظ)</option>
+            <option>بعد الظهر (١ظ – ٥م)</option>
+            <option>المساء (٥م – ٩م)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-notes">ملاحظات إضافية</label>
+          <textarea id="f-notes" class="form-textarea" placeholder="أخبرنا بأي تفاصيل إضافية تساعدنا في تقديم أفضل رعاية لك..."></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">إرسال طلب الحجز ←</button>
+        <p class="form-note">سيتواصل معك فريقنا خلال ساعات عمل العيادة لتأكيد موعدك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-ar">عيادة وجدان</div>
+        <div class="footer-logo-sub">الجلدية · التجميل · الليزر</div>
+        <p class="footer-desc">مرجعك الطبي الموثوق في الجلدية والتجميل بالكويت. نقدم رعاية طبية متكاملة بأعلى معايير الجودة والاحترافية.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="إنستغرام">📷</a>
+          <a href="#" class="footer-social" aria-label="سناب شات">👻</a>
+          <a href="#" class="footer-social" aria-label="تيك توك">🎵</a>
+          <a href="#" class="footer-social" aria-label="واتساب">💬</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">روابط سريعة</div>
+        <div class="footer-links">
+          <a href="#about">← عن العيادة</a>
+          <a href="#services">← خدماتنا</a>
+          <a href="#doctors">← فريقنا الطبي</a>
+          <a href="#testimonials">← آراء المرضى</a>
+          <a href="#appointment">← احجز موعد</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">خدماتنا</div>
+        <div class="footer-links">
+          <a href="#services">← الجلدية العلاجية</a>
+          <a href="#services">← علاجات الليزر</a>
+          <a href="#services">← البوتوكس والفيلر</a>
+          <a href="#services">← علاج التصبغات</a>
+          <a href="#services">← علاج الشعر</a>
+          <a href="#services">← مكافحة الشيخوخة</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">تواصل معنا</div>
+        <div class="footer-contact-items">
+          <div class="fci"><span class="fci-icon">📍</span><div class="fci-text">الكويت<br>العنوان التفصيلي يُرسل عند تأكيد الموعد</div></div>
+          <div class="fci"><span class="fci-icon">📞</span><div class="fci-text" style="direction:ltr;text-align:right;">+965 0000 0000</div></div>
+          <div class="fci"><span class="fci-icon">💬</span><div class="fci-text" style="direction:ltr;text-align:right;">WhatsApp: +965 0000 0000</div></div>
+          <div class="fci"><span class="fci-icon">🕐</span><div class="fci-text">السبت – الخميس<br>١٠ صباحًا – ٩ مساءً</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© ٢٠٢٥ عيادة وجدان · جميع الحقوق محفوظة</div>
+      <div class="footer-bottom-links">
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/96500000000" class="floating-wa" aria-label="تواصل عبر واتساب">💬</a>
+
+</body>
+</html>
